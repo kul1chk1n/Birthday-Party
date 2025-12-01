@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIRTHDAY PARTY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #faf9f7;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #e8e6e1;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            color: #8b7355;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            color: #8b7355;
+            text-align: center;
+        }
+        
+        h3 {
+            text-align: center;
+            margin: 20px 0 15px;
+            color: #8b7355;
+        }
+        
+        .date-time {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .date {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .time {
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+        
+        /* Стили для картинки */
+        .header-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+        
+        .names {
+            font-size: 2rem;
+            text-align: center;
+            margin: 40px 0;
+            letter-spacing: 3px;
+        }
+        
+        .section {
+            margin: 40px 0;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        /* Стили для блока пожеланий */
+        .wishes {
+            margin: 40px 0;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .wishes-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #8b7355;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .wishes-text {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .wishes-text p {
+            margin-bottom: 15px;
+        }
+        
+        .dress-code-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px dashed #8b7355;
+        }
+        
+        .dress-code-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #8b7355;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .color-sample {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            object-fit: cover;
+            border: 3px solid #f0f0f0;
+        }
+        
+        .countdown {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .countdown-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .countdown-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .countdown-item {
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .location {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .location-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .location-name {
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #8b7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #6d5a42;
+        }
+        
+        /* Стили для кнопки музыки */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #8b7355;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: none;
+            font-size: 1.5rem;
+        }
+        
+        .music-btn:hover {
+            background-color: #6d5a42;
+            transform: scale(1.1);
+        }
+        
+        .music-btn.playing {
+            background-color: #d4af37;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+        
+        .music-tooltip {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: rgba(139, 115, 85, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .music-btn:hover .music-tooltip {
+            opacity: 1;
+        }
+        
+        /* Стили для минималистичного вишлиста */
+        .wishlist {
+            margin: 40px 0;
+            text-align: center;
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .wishlist-title {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #8b7355;
+            position: relative;
+        }
+        
+        .wishlist-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #8b7355;
+            margin: 15px auto 0;
+        }
+        
+        .wishlist-intro {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #666;
+        }
+        
+        .wishlist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .wishlist-item {
+            background: #f8f5f2;
+            padding: 25px 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e8e6e1;
+            position: relative;
+        }
+        
+        .wishlist-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #8b7355;
+            border-radius: 8px 8px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .wishlist-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.1);
+        }
+        
+        .wishlist-item:hover:before {
+            opacity: 1;
+        }
+        
+        .wishlist-item-title {
+            font-size: 1.1rem;
+            font-weight: normal;
+            color: #8b7355;
+            line-height: 1.4;
+        }
+        
+        .wishlist-note {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8f5f2;
+            border-radius: 8px;
+            color: #8b7355;
+            border-left: 3px solid #8b7355;
+            font-size: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #e8e6e1;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Стили для плавного появления */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .fade-in-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .stagger-delay-1 { transition-delay: 0.1s; }
+        .stagger-delay-2 { transition-delay: 0.2s; }
+        .stagger-delay-3 { transition-delay: 0.3s; }
+        .stagger-delay-4 { transition-delay: 0.4s; }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .names {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-numbers {
+                gap: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .wishes {
+                padding: 30px 20px;
+            }
+            
+            .wishlist {
+                padding: 30px 20px;
+            }
+            
+            .color-palette {
+                gap: 25px;
+            }
+            
+            .color-sample {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .wishlist-items {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .header-image {
+                max-width: 250px;
+                margin: 15px auto;
+            }
+            
+            .music-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header-image {
+                max-width: 200px;
+            }
+            
+            .color-palette {
+                gap: 20px;
+            }
+            
+            .color-sample {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка музыки -->
+    <button class="music-btn" id="musicBtn">
+        ♫
+        <div class="music-tooltip">Включить музыку</div>
+    </button>
+    
+    <!-- Аудио элемент -->
+    <audio id="backgroundMusic" loop>
+        <source src="Penguin_Piano_-_Memory_79837739.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио элемент.
+    </audio>
+
+    <div class="container">
+        <header class="fade-in">
+            <h1>BIRTHDAY PARTY</h1>
+            <div class="names">27 ДЕКАБРЯ 2025</div>
+            <img src="photo_2025-11-30_17-08-14.jpg" alt="Yapon, Yara" class="header-image">
+        </header>
+        
+        <div class="section fade-in">
+            <p>Я буду счастлива, если Вы разделите этот день со мной</p>
+        </div>
+        
+        <div class="date-time fade-in">
+            <div class="date">27 ДЕКАБРЯ 2025</div>
+            <div class="time">Сбор гостей: 19:00</div>
+            <div class="time">Начало: 20:00</div>
+        </div>
+        
+        <div class="section fade-in">
+            <p>Этот праздник мне хотелось бы отметить в кругу дорогих мне людей, в атмосфере любви, радости и веселья. И Вы, несомненно сделаете этот день ярче и прекраснее</p>
+        </div>
+        
+        <div class="location fade-in">
+            <h2>LOCATION</h2>
+            <div class="location-name">«Room Party»</div>
+            <img src="photo_2025-12-01_00-49-53.jpg" alt="Yapon, Yara" class="header-image">
+            <a href="https://2gis.ru/yakutsk/geo/70000001085345946" class="btn" target="_blank">Открыть карту</a>
+        </div>
+        
+        <h2 class="fade-in">DRESS-CODE</h2>
+        <div class="color-palette">
+            <img src="photo_2025-11-30_17-17-20.jpg" alt="browm" class="color-sample fade-in-left stagger-delay-1">
+            <img src="photo_2025-11-30_17-17-21.jpg" alt="golden" class="color-sample fade-in-scale stagger-delay-2">
+            <img src="photo_2025-11-30_17-17-20 (2).jpg" alt="grundy" class="color-sample fade-in-right stagger-delay-3">
+        </div>
+        
+        <div class="countdown fade-in">
+            <div class="countdown-title">УВИДИМСЯ ЧЕРЕЗ</div>
+            <div class="countdown-numbers">
+                <div class="countdown-item fade-in-scale stagger-delay-1">
+                    <span class="countdown-number" id="days">25</span>
+                    <span class="countdown-label">Дней</span>
+                </div>
+                <div class="countdown-item fade-in-scale stagger-delay-2">
+                    <span class="countdown-number" id="hours">16</span>
+                    <span class="countdown-label">Часов</span>
+                </div>
+                <div class="countdown-item fade-in-scale stagger-delay-3">
+                    <span class="countdown-number" id="minutes">10</span>
+                    <span class="countdown-label">Минут</span>
+                </div>
+                <div class="countdown-item fade-in-scale stagger-delay-4">
+                    <span class="countdown-number" id="seconds">18</span>
+                    <span class="countdown-label">Секунд</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Минималистичный вишлист -->
+        <div class="wishlist fade-in">
+            <h2 class="wishlist-title">WISHLIST</h2>
+            
+            <div class="wishlist-intro">
+                <p>Если хотите сделать подарок — вот что мне понравится</p>
+            </div>
+            
+            <img src="photo_2025-12-01_00-39-20.jpg" alt="Yapon, Yara" class="header-image">
+            
+            <div class="wishlist-note fade-in">
+                <p>Ваше присутствие — лучший подарок</p>
+            </div>
+        </div>
+        
+        <footer class="fade-in">
+            <!-- Можно добавить дополнительную информацию в футер -->
+        </footer>
+    </div>
+
+    <script>
+        // Таймер обратного отсчета
+        function updateCountdown() {
+            const weddingDate = new Date('December 27, 2025 19:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+        }
+        
+        // Обновляем таймер каждую секунду
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Управление музыкой
+        const musicBtn = document.getElementById('musicBtn');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '♫<div class="music-tooltip">Включить музыку</div>';
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log('Автовоспроизведение заблокировано:', e);
+                    // Показываем сообщение, если автовоспроизведение заблокировано
+                    alert('Нажмите "Разрешить" для воспроизведения музыки');
+                });
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '❚❚<div class="music-tooltip">Выключить музыку</div>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Автоматически запускаем музыку при загрузке (если разрешено)
+        document.addEventListener('DOMContentLoaded', function() {
+            backgroundMusic.volume = 0.3; // Устанавливаем комфортную громкость
+        });
+
+        // Анимация появления при скролле
+        function checkScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .fade-in-scale');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Проверяем при загрузке и при скролле
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+        
+        // Инициализируем проверку сразу после загрузки DOM
+        document.addEventListener('DOMContentLoaded', checkScroll);
+    </script>
+</body>
+</html>
